@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Te amo mushote bella princeshita May<3💗👑</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0a001f;
+            overflow: hidden;
+            font-family: 'Courier Prime', monospace;
+            height: 100vh;
+            color: #fff;
+            position: relative;
+        }
+
+        /* Estrellas brillantes */
+        .stars-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 0 15px currentColor, 0 0 30px currentColor, 0 0 45px currentColor;
+            animation: starDrift 50s linear infinite;
+        }
+
+        @keyframes starDrift {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(var(--dx), var(--dy)); }
+        }
+
+        .star:nth-child(3n) { animation: starDrift 42s linear infinite, twinkle 2.2s infinite alternate; }
+        .star:nth-child(5n) { animation: starDrift 58s linear infinite, twinkle 3.5s infinite alternate; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.75; }
+            100% { opacity: 1; }
+        }
+
+        /* Bloom */
+        .bloom {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 35%, rgba(255, 105, 180, 0.35) 0%, transparent 65%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Matrix */
+        .terminal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .matrix-line {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 19px;
+            white-space: nowrap;
+            text-shadow: 0 0 10px #ff1493;
+            opacity: 0.65;
+            animation: matrixFall linear infinite;
+        }
+
+        @keyframes matrixFall {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(140vh); }
+        }
+
+        /* Lluvia romántica MEJORADA */
+        .romantic-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .romantic-item {
+            position: absolute;
+            opacity: 0;
+            animation: romanticFall linear forwards;
+            text-shadow: 0 0 20px currentColor;
+            font-weight: bold;
+        }
+
+        @keyframes romanticFall {
+            0% {
+                transform: translateY(-150px) translateX(0) rotate(-12deg) scale(0.6);
+                opacity: 0;
+            }
+            20% { opacity: 1; }
+            75% { opacity: 0.95; }
+            100% {
+                transform: translateY(110vh) translateX(var(--side)) rotate(18deg) scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        /* Contenedor central */
+        .central-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 30;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        /* Botón de música */
+        .music-btn {
+            padding: 14px 36px;
+            font-size: 1.15rem;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.75);
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            pointer-events: auto;
+            z-index: 50;
+            position: relative;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .music-btn.playing {
+            background: linear-gradient(45deg, #22c55e, #4ade80);
+        }
+
+        /* Texto principal */
+        .texto-principal {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            flex-wrap: wrap;
+            pointer-events: none;
+        }
+
+        .te-amo, .princesa {
+            font-size: 5.3rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 50px #ff69b4;
+        }
+
+        .corazon {
+            font-size: 5rem;
+            color: #ff3366;
+            animation: heartBeat 1.6s infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.32); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="backgroundAudio" loop>
+        <!-- Aquí debes poner el nombre exacto de tu archivo de música -->
+        <source src="tu-cancion.mp3" type="audio/mpeg">
+        <!-- Ejemplo: <source src="nuestra-cancion.mp3" type="audio/mpeg"> -->
+    </audio>
+
+    <div class="stars-container" id="stars"></div>
+    <div class="bloom"></div>
+    <div class="terminal" id="terminal"></div>
+    <div class="romantic-container" id="romanticContainer"></div>
+
+    <div class="central-container">
+        <button class="music-btn" id="musicBtn">
+            <span id="musicIcon">▶️</span>
+            <span id="musicText">Reproducir Canción</span>
+        </button>
+
+        <div class="texto-principal">
+            <span class="te-amo">TE AMO MUSHOTE</span>
+            <span class="corazon">~♡🩷♡~</span>
+            <span class="princesa"> MI BELLA PRINCESA MAY</span>
+        </div>
+    </div>
+
+    <script>
+        // Estrellas brillantes
+        function createMovingStars() {
+            const container = document.getElementById('stars');
+            const colors = ['#ff99ff', '#ff66cc', '#cc99ff', '#ff99cc', '#d1b3ff'];
+
+            for (let i = 0; i < 420; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                const size = Math.random() * 5.5 + 2.8;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+                star.style.color = colors[Math.floor(Math.random() * colors.length)];
+                star.style.opacity = Math.random() * 0.95 + 0.8;
+
+                const dx = (Math.random() - 0.5) * 480;
+                const dy = (Math.random() - 0.5) * 320;
+                star.style.setProperty('--dx', `${dx}px`);
+                star.style.setProperty('--dy', `${dy}px`);
+
+                star.style.animationDuration = `${Math.random() * 65 + 45}s`;
+                star.style.animationDelay = `-${Math.random() * 60}s`;
+
+                container.appendChild(star);
+            }
+        }
+
+        function createMatrix() {
+            const terminal = document.getElementById('terminal');
+            terminal.innerHTML = '';
+            const texts = ["TE AMO ", "PRINCESA ", "❤ ", "SIEMPRE ", "ETERNA", "DIOSA PERFECTA", "♡♡♡"];
+            
+            for (let i = 0; i < 26; i++) {
+                const line = document.createElement('div');
+                line.className = 'matrix-line';
+                line.style.left = Math.random() * 100 + 'vw';
+                line.style.animationDuration = (Math.random() * 8 + 6) + 's';
+                line.style.animationDelay = Math.random() * 7 + 's';
+                line.textContent = texts[Math.floor(Math.random() * texts.length)].repeat(6);
+                terminal.appendChild(line);
+            }
+        }
+
+        // Lluvia romántica MEJORADA - Más constante, diferentes tamaños y colores
+        function createRomanticRain() {
+            const container = document.getElementById('romanticContainer');
+            const items = ['❤️', '💖', '💗', '💕', '💞', '🌹', '🩷', 'TE AMO', 'MI VIDA', 'SIEMPRE', 'MI MAY ETERNA<3', 'MI VIDITA ENTERA', 'MI MAY GOD GIRL~', 'MI DULSHE LUNITA DE MIEL:3💗🍯', 'MI AMADA MAY wiii(≧▽≦)💗🌟', '🌸', '❤️‍🔥', '💘', '💓'];
+
+            // Colores en tonos rojizos, rosados y morados
+            const colors = [
+                '#ff1493', '#ff69b4', '#ff3388', '#e0115f', 
+                '#c026d3', '#db2777', '#f472b6', '#e879f9'
+            ];
+
+            setInterval(() => {
+                const item = document.createElement('div');
+                item.className = 'romantic-item';
+                item.textContent = items[Math.floor(Math.random() * items.length)];
+
+                // Color aleatorio de la paleta
+                item.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+                // Tamaño variable (más bonito y variado)
+                const size = Math.random() * 2.4 + 1.6; // entre 1.6rem y 4rem
+                item.style.fontSize = `${size}rem`;
+
+                // Posición y movimiento
+                item.style.left = Math.random() * 94 + 'vw';
+                item.style.animationDuration = (Math.random() * 6 + 5.5) + 's'; // más rápido y constante
+
+                const side = (Math.random() - 0.5) * 110;
+                item.style.setProperty('--side', `${side}px`);
+
+                container.appendChild(item);
+                
+                // Eliminar después de caer
+                setTimeout(() => item.remove(), 16000);
+            }, 45); // Mucho más frecuente (cada 45ms)
+        }
+
+        // Control de música
+        const audio = document.getElementById('backgroundAudio');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicIcon = document.getElementById('musicIcon');
+        const musicText = document.getElementById('musicText');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+
+            if (isPlaying) {
+                audio.pause();
+                musicIcon.textContent = '▶️';
+                musicText.textContent = 'Reproducir Canción';
+                musicBtn.classList.remove('playing');
+            } else {
+                audio.play().then(() => {
+                    musicIcon.textContent = '⏸️';
+                    musicText.textContent = 'Pausar';
+                    musicBtn.classList.add('playing');
+                }).catch((err) => {
+                    console.error(err);
+                    alert("No se pudo reproducir la canción.\n\nAsegúrate de:\n1. Subir tu archivo .mp3 al repositorio\n2. Cambiar 'tu-cancion.mp3' por el nombre exacto de tu archivo");
+                });
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Inicializar todo
+        window.onload = () => {
+            createMovingStars();
+            createMatrix();
+            createRomanticRain();
+        };
+
+        window.addEventListener('resize', () => {
+            createMatrix();
+        });
+    </script>
+</body>
+</html>
